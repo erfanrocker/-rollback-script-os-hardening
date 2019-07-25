@@ -101,7 +101,9 @@ local tool="$1"
 }
 
 if  [[ $1 = "--rollback" ]]; then
-	replace_or_append '/etc/sysctl.conf' '^kernel.dmesg_restrict' "1" 'CCE-27050-4'
+(>&2 echo "Rollback Remediating rule 224/357: 'xccdf_org.ssgproject.content_rule_sysctl_kernel_dmesg_restrict'")
+  sed -i '/Set\skernel\.dmesg_restrict/d' /etc/sysctl.conf
+	sed -i '/^kernel\.dmesg_restrict/d' /etc/sysctl.conf
 else
 	replace_or_append '/etc/sysctl.conf' '^kernel.dmesg_restrict' "1" 'CCE-27050-4'
 fi

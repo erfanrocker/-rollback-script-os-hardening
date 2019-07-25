@@ -92,7 +92,8 @@ local tool="$1"
 }
 
 if  [[ $1 = "--rollback" ]]; then
+    (>&2 echo "Rollback Remediating rule 164/357: 'xccdf_org.ssgproject.content_rule_selinux_state'")
     replace_or_append '/etc/sysconfig/selinux' '^SELINUX' 'disabled' 'CCE-27334-2' '%s=%s'
 else
-	replace_or_append '/etc/sysconfig/selinux' '^SELINUX' 'enforcing' 'CCE-27334-2' '%s=%s'
+	  replace_or_append '/etc/sysconfig/selinux' '^SELINUX' 'enforcing' 'CCE-27334-2' '%s=%s'
 fi

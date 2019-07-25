@@ -92,8 +92,7 @@ local tool="$1"
 }
 
 if  [[ $1 = "--rollback" ]]; then
-	(>&2 echo "Rollback Remediating rule 185/357: 'xccdf_org.ssgproject.content_rule_accounts_password_pam_minlen'")
-	replace_or_append '/etc/security/pwquality.conf' '^minlen' '9' 'CCE-27293-0' '%s = %s'
+	replace_or_append '/etc/security/pwquality.conf' '^minlen' '0' 'CCE-27293-0' '%s = %s'
 else
 	replace_or_append '/etc/security/pwquality.conf' '^minlen' '15' 'CCE-27293-0' '%s = %s'
 fi

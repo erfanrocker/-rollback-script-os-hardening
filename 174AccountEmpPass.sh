@@ -8,8 +8,6 @@ sed --follow-symlinks -i 's/\<nullok\>//g' /etc/pam.d/password-auth
 
 # Rollback Script
 
-var_accounts_minimum_age_login_defs_ori="0"
-
 function nullock {
 
 local tool="$1"

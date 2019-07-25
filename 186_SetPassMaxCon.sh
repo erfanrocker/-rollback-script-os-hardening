@@ -92,7 +92,8 @@ local tool="$1"
 }
 
 if  [[ $1 = "--rollback" ]]; then
-	replace_or_append '/etc/security/pwquality.conf' '^maxclassrepeat' '0' 'CCE-27512-3' '%s = %s'
+  sed -i '/^maxclassrepeat/d' /etc/security/pwquality.conf
+	sed -i '/CCE-CCE-27512-3/d' /etc/security/pwquality.conf
 else
 	replace_or_append '/etc/security/pwquality.conf' '^maxclassrepeat' '4' 'CCE-27512-3' '%s = %s'
 fi

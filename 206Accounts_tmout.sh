@@ -23,7 +23,7 @@ local tool="$1"
 
 if  [[ $1 = "--rollback" ]]; then
 	(>&2 echo "Rollback Remediating rule 45/357: 'xccdf_org.ssgproject.content_rule_sshd_use_priv_separation'")
-	replace_or_append '/etc/ssh/sshd_config' '^UsePrivilegeSeparation' 'sandbox' 'CCE-80223-1' '%s %s'
+	replace_or_append '/etc/ssh/sshd_config' '^UsePrivilegeSeparation' 'no' 'CCE-80223-1' '%s %s'
 else
 	replace_or_append '/etc/ssh/sshd_config' '^UsePrivilegeSeparation' 'sandbox' 'CCE-80223-1' '%s %s'
 fi

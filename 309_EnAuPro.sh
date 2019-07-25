@@ -25,5 +25,5 @@ local tool="$1"
 if  [[ $1 = "--rollback" ]]; then
 
 	(>&2 echo "Rollback Remediating rule 309/357: 'xccdf_org.ssgproject.content_rule_grub2_audit_argument'")
-	sed -i 's/\<audit=1\>//[\b]g' /etc/default/grub
+	sed -i 's/\<audit=1\>//g' /etc/default/grub
 fi

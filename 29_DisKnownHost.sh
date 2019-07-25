@@ -79,10 +79,14 @@ function replace_or_append {
     printf '%s\n' "$formatted_output" >> "$config_file"
   fi
 }
+# END fix for 'xccdf_org.ssgproject.content_rule_sshd_disable_user_known_hosts'
+function nullock {
+
+local tool="$1"
+}
 
 if  [[ $1 = "--rollback" ]]; then
 	replace_or_append '/etc/ssh/sshd_config' '^IgnoreUserKnownHosts' 'no' 'CCE-80372-6' '%s %s'
 else
 	replace_or_append '/etc/ssh/sshd_config' '^IgnoreUserKnownHosts' 'yes' 'CCE-80372-6' '%s %s'
 fi
-# END fix for 'xccdf_org.ssgproject.content_rule_sshd_disable_user_known_hosts'
