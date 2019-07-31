@@ -94,7 +94,11 @@ local tool="$1"
 
 if  [[ $1 = "--rollback" ]]; then
 	(>&2 echo "Rollback Remediating rule 191/357: 'xccdf_org.ssgproject.content_rule_accounts_password_pam_lcredit'")
-	replace_or_append '/etc/security/pwquality.conf' '^lcredit' '1' 'CCE-27345-8' '%s = %s'
+	sed -i '/CCE-CCE-27214-6/d' /etc/security/pwquality.conf
+  sed -i '/^dcredit/d' /etc/security/pwquality.conf
+  sed -i '/CCE-CCE-27345-8/d' /etc/security/pwquality.conf
+  sed -i '/^lcredit/d' /etc/security/pwquality.conf
+  
 else
 	replace_or_append '/etc/security/pwquality.conf' '^lcredit' '-1' 'CCE-27345-8' '%s = %s'
 fi

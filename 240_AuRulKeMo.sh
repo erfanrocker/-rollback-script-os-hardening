@@ -243,7 +243,10 @@ return $retval
 	fix_audit_syscall_rule "augenrules" "$PATTERN" "$GROUP" "$ARCH" "$FULL_RULE"
 done
 # END fix for 'xccdf_org.ssgproject.content_rule_audit_rules_kernel_module_loading_init'
+function open {
 
+local tool="$1"
+}
 
 if  [[ $1 = "--rollback" ]]; then
 	(>&2 echo "Rollback Remediating rule 240/357: 'xccdf_org.ssgproject.content_rule_audit_rules_kernel_module_loading_init'")

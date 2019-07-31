@@ -138,7 +138,12 @@ done
 fix_audit_watch_rule "auditctl" "/usr/sbin/insmod" "x" "modules"
 fix_audit_watch_rule "augenrules" "/usr/sbin/insmod" "x" "modules"
 # END fix for 'xccdf_org.ssgproject.content_rule_audit_rules_kernel_module_loading_insmod'
-if  [[ $1 = "--rollback" ]]; then
+function open {
+# Load function arguments into local variables
+
+local tool="$1"
+
+}if  [[ $1 = "--rollback" ]]; then
 	(>&2 echo "Rollback Remediating rule 242/357: 'xccdf_org.ssgproject.content_rule_audit_rules_kernel_module_loading_insmod'")
 	#   ========================================================
 	# || Rollback for function "function fix_audit_watch_rule{} ||

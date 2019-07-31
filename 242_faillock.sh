@@ -138,7 +138,11 @@ done
 fix_audit_watch_rule "auditctl" "/var/run/faillock" "wa" "logins"
 fix_audit_watch_rule "augenrules" "/var/run/faillock" "wa" "logins"
 # END fix for 'xccdf_org.ssgproject.content_rule_audit_rules_login_events_faillock'
+function faillock {
+# Load function arguments into local variables
 
+local tool="$1"
+}
 if  [[ $1 = "--rollback" ]]; then
 	(>&2 echo "Rollback Remediating rule 295/357: 'xccdf_org.ssgproject.content_rule_audit_rules_login_events_faillock'")
 	#   ========================================================

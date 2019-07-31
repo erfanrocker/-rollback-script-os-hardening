@@ -138,7 +138,11 @@ done
 fix_audit_watch_rule "auditctl" "/var/log/lastlog" "wa" "logins"
 fix_audit_watch_rule "augenrules" "/var/log/lastlog" "wa" "logins"
 # END fix for 'xccdf_org.ssgproject.content_rule_audit_rules_login_events_lastlog'
+function lastlog {
+# Load function arguments into local variables
 
+local tool="$1"
+}
 	#   ========================================================
 	# || Rollback for function "function fix_audit_watch_rule{} ||
 	#   ========================================================
